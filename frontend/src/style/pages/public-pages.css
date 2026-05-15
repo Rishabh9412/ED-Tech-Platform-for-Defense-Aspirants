@@ -1,0 +1,158 @@
+/* ══════════════════════════════════════════════════════
+   PUBLIC PAGES — StudyHub, SSBGuide, HallOfHeroes,
+                  EliteForces, DefenceIntel, WarChronicles
+   Base classes shared; card specifics in cards.css/grid.css
+══════════════════════════════════════════════════════ */
+
+/* ── Page Wrapper ── */
+.public-page {
+  width: 100%;
+  padding: 0;
+  background: var(--bg-panel);
+  min-height: 100vh;
+}
+
+/* ── Page Header Banner ── */
+.public-page .page-header {
+  margin: 0 0 var(--space-2xl);
+  padding: var(--space-2xl) var(--space-3xl);
+  background: linear-gradient(
+    135deg,
+    rgba(12, 19, 32, 0.98),
+    rgba(6, 10, 15, 0.95)
+  );
+  border-bottom: 1px solid var(--border);
+  border-left: none;
+  clip-path: none;
+  text-align: center;
+  position: relative;
+}
+
+.public-page .page-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.public-page .page-header h1 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: var(--space-sm);
+}
+
+.public-page .page-header p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  letter-spacing: 0.05em;
+}
+
+/* ── Content Area Padding ── */
+.public-page .content-section {
+  padding: 0 var(--space-3xl) var(--space-2xl);
+  margin-bottom: 0;
+}
+
+/* ── Section Headings ── */
+.public-page .content-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.public-page .content-section h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+  margin: var(--space-xl) 0 var(--space-md);
+}
+
+.public-page .content-section h3:first-child {
+  margin-top: 0;
+}
+
+/* ── Lead text ── */
+.lead-text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: var(--space-lg);
+  max-width: 800px;
+}
+
+/* ── Info Cards (general content) ── */
+.info-card {
+  padding: var(--space-xl);
+}
+
+.info-card h3 {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: var(--space-md);
+}
+
+.info-card p,
+.info-card li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.info-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-card li {
+  padding-left: var(--space-md);
+  position: relative;
+}
+
+.info-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .public-page .content-section {
+    padding: 0 var(--space-xl) var(--space-xl);
+  }
+  .public-page .page-header {
+    padding: var(--space-xl) var(--space-xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .public-page .content-section {
+    padding: 0 var(--space-md) var(--space-lg);
+  }
+  .public-page .page-header h1 {
+    font-size: 2rem;
+  }
+  .public-page .page-header {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
